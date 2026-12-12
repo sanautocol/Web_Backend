@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import * as c from '../controllers/activities.controller.js';
+import { auth } from '../middleware/auth.js';
+import { upload } from '../middleware/upload.js';
+const r = Router();
+r.get('/activities', auth, c.listActivities);
+r.get('/stats', auth, c.getStats);
+r.get('/activities/:id', auth, c.getActivity);
+r.post('/activities', auth, upload.any(), c.createActivity);
+r.put('/activities/:id', auth, upload.any(), c.updateActivity);
+r.delete('/activities/:id', auth, c.deleteActivity);
+r.delete('/activities/:id/files/:kind/:name', auth, c.deleteFile);
+r.post('/activities/:id/share', auth, c.createShare);
+r.get('/activities/:id/export/:format', auth, c.exportActivity);
+export default r;

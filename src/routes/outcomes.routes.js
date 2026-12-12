@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import * as c from '../controllers/outcomes.controller.js';
+import { auth } from '../middleware/auth.js';
+const r = Router();
+r.get('/outcomes', auth, c.list);
+r.post('/outcomes', auth, c.save);
+r.get('/outcomes/:id', auth, c.get);
+r.put('/outcomes/:id', auth, c.save);
+r.delete('/outcomes/:id', auth, c.remove);
+r.get('/outcomes/:id/export/:format', auth, c.exportOutcome);
+export default r;

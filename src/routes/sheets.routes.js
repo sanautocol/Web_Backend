@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import * as c from '../controllers/sheets.controller.js';
+import { auth } from '../middleware/auth.js';
+import { upload } from '../middleware/upload.js';
+const r = Router();
+r.post('/attendance/export/:format', auth, c.attendanceExport);
+r.get('/minutes', auth, c.minutesList);
+r.post('/minutes', auth, upload.any(), c.minutesSave);
+r.put('/minutes/:id', auth, upload.any(), c.minutesSave);
+r.delete('/minutes/:id', auth, c.minutesDelete);
+r.get('/minutes/:id/export/:format', auth, c.minutesExport);
+export default r;

@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import * as c from '../controllers/admin.controller.js';
+import { auth, admin } from '../middleware/auth.js';
+import { upload } from '../middleware/upload.js';
+const r = Router();
+r.get('/users', auth, admin, c.listUsers);
+r.post('/users', auth, admin, upload.single('signature'), c.createUser);
+r.put('/users/:id', auth, admin, upload.single('signature'), c.updateUser);
+r.delete('/users/:id', auth, admin, c.deleteUser);
+r.get('/lists', auth, c.listOptions);
+r.post('/lists', auth, admin, c.createCategory);
+r.put('/lists/:id', auth, admin, c.updateOptions);
+r.delete('/lists/:id', auth, admin, c.deleteCategory);
+r.get('/settings', auth, c.getSettings);
+r.put('/settings', auth, admin, c.updateSettings);
+export default r;
